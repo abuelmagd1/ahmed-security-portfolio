@@ -141,6 +141,43 @@
   @media (max-width: 640px){
     html{ scroll-padding-top: 72px; }
   }
+
+  /* ==== ADD-ON: light theme ==== */
+  html[data-theme="light"] body{ background:#F6F8F7; color:#0C0F0F; }
+  html[data-theme="light"] .bg-bg1{ background:#F6F8F7 !important; }
+  html[data-theme="light"] .bg-bg2{ background:#EDF1EF !important; }
+  html[data-theme="light"] .bg-bg2\/40{ background:rgba(237,241,239,0.6) !important; }
+  html[data-theme="light"] .bg-bg2\/60{ background:rgba(237,241,239,0.8) !important; }
+  html[data-theme="light"] .text-txt1{ color:#0C0F0F !important; }
+  html[data-theme="light"] .text-txt2{ color:#42504D !important; }
+  html[data-theme="light"] .text-txt3{ color:#7A8985 !important; }
+  html[data-theme="light"] .border-char2{ border-color:#D8E0DC !important; }
+  html[data-theme="light"] .border-char3{ border-color:#C4D0CB !important; }
+  html[data-theme="light"] .card{ background:linear-gradient(180deg,#FFFFFF,#F2F6F4); border-color:#D8E0DC; }
+  html[data-theme="light"] #siteNav{ background:rgba(246,248,247,0.85) !important; }
+  html[data-theme="light"] #bootOverlay{ background:#F6F8F7; }
+  html[data-theme="light"] ::selection{ background:#00994F; color:#F6F8F7; }
+  html[data-theme="light"] .noise-overlay{ opacity:.015; }
+
+  #btnTheme{
+    display:flex; align-items:center; justify-content:center;
+    width:34px; height:34px; border:1px solid #202525;
+    color:#00FF88; background:#0C0F0F; transition:border-color .2s ease;
+  }
+  #btnTheme:hover{ border-color:rgba(0,255,136,0.6); }
+  html[data-theme="light"] #btnTheme{ background:#EDF1EF; border-color:#C4D0CB; color:#00994F; }
+
+  #navWhatsApp{
+    display:inline-flex; align-items:center; gap:6px;
+    font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.03em;
+    padding:8px 14px; background:#00FF88; color:#050606; font-weight:600;
+    transition:background-color .2s ease;
+  }
+  #navWhatsApp:hover{ background:#39FF88; }
+
+  .heroStat{ text-align:center; }
+  .heroStat p.num{ font-family:'JetBrains Mono',monospace; font-size:22px; font-weight:700; color:#00FF88; }
+  .heroStat p.lbl{ font-size:11px; color:#A7B0B0; margin-top:2px; }
 </style>
 </head>
 <body class="bg-bg1 text-txt1 antialiased">
@@ -175,7 +212,9 @@
 
     <nav class="hidden lg:flex items-center gap-7 font-mono-tech text-xs tracking-wide text-txt2">
       <a href="#profile" class="hover:text-green transition-colors">PROFILE</a>
+      <a href="#education" class="hover:text-green transition-colors">EDUCATION</a>
       <a href="#arsenal" class="hover:text-green transition-colors">ARSENAL</a>
+      <a href="#services" class="hover:text-green transition-colors">SERVICES</a>
       <a href="#bugbounty" class="hover:text-green transition-colors">BUG BOUNTY</a>
       <a href="#projects" class="hover:text-green transition-colors">PROJECTS</a>
       <a href="#experience" class="hover:text-green transition-colors">EXPERIENCE</a>
@@ -190,6 +229,14 @@
       <div class="hidden sm:flex items-center gap-1.5 font-mono-tech text-[11px] text-txt2">
         <span class="w-1.5 h-1.5 rounded-full bg-green status-dot"></span> SYSTEM ONLINE
       </div>
+      <button id="btnTheme" aria-label="Toggle theme" title="Toggle light/dark">
+        <svg id="themeIconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 12.5A9 9 0 1 1 11.5 3a7 7 0 0 0 9.5 9.5Z"/></svg>
+        <svg id="themeIconSun" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></svg>
+      </button>
+      <a id="navWhatsApp" href="#" target="_blank" rel="noopener">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.87.5 3.62 1.44 5.13L2 22l5.13-1.55a9.87 9.87 0 0 0 4.91 1.31h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Z"/></svg>
+        <span class="hidden sm:inline">WHATSAPP</span>
+      </a>
       <button id="btnMenu" class="lg:hidden text-txt1 p-2" aria-label="Toggle menu" aria-expanded="false">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
       </button>
@@ -199,6 +246,8 @@
   <div id="mobileMenu" class="lg:hidden hidden border-t border-char2 bg-bg1">
     <nav class="flex flex-col font-mono-tech text-sm text-txt2 px-5 py-4 gap-3">
       <a href="#profile" class="mobile-link py-1">PROFILE</a>
+      <a href="#education" class="mobile-link py-1">EDUCATION</a>
+      <a href="#services" class="mobile-link py-1">SERVICES</a>
       <a href="#attack-surface" class="mobile-link py-1">ATTACK SURFACE</a>
       <a href="#arsenal" class="mobile-link py-1">ARSENAL</a>
       <a href="#bugbounty" class="mobile-link py-1">BUG BOUNTY</a>
@@ -260,6 +309,11 @@
         <a href="AbuElmagd.pdf" download class="px-5 py-3 border border-char3 text-txt1 font-mono-tech text-xs tracking-wide hover:border-green/60 hover:text-green transition-colors">[ DOWNLOAD CV ]</a>
       </div>
       <p class="mt-4 font-mono-tech text-[10px] text-txt3">Junior level — actively learning and building hands-on experience, not claiming professional/expert-level engagements.</p>
+      <div class="fade-up mt-8 grid grid-cols-3 gap-4 max-w-sm">
+        <div class="heroStat"><p class="num" id="statProjects">0</p><p class="lbl">PROJECTS</p></div>
+        <div class="heroStat"><p class="num" id="statTools">0</p><p class="lbl">TOOLS</p></div>
+        <div class="heroStat"><p class="num" id="statCerts">0</p><p class="lbl">TRAININGS</p></div>
+      </div>
     </div>
 
     <!-- network visualization -->
@@ -335,6 +389,18 @@
   </div>
 </section>
 
+<!-- ================= EDUCATION ================= -->
+<section id="education" class="px-5 sm:px-8 py-20 border-t border-char2 bg-bg2/40">
+  <div class="max-w-4xl mx-auto">
+    <div class="fade-up mb-10">
+      <p class="font-mono-tech text-xs text-green tracking-[0.2em] mb-2">01.5 // FOUNDATION</p>
+      <h2 class="text-3xl sm:text-4xl font-bold">Education</h2>
+      <p class="text-txt2 mt-2 max-w-xl">The academic foundation behind the security practice.</p>
+    </div>
+    <div id="educationCard" class="fade-up border border-char2 bg-bg1 p-7 sm:p-9"></div>
+  </div>
+</section>
+
 <!-- ================= ATTACK SURFACE ================= -->
 <section id="attack-surface" class="px-5 sm:px-8 py-20 border-t border-char2 relative overflow-hidden">
   <div class="max-w-7xl mx-auto">
@@ -393,6 +459,18 @@
       <p class="font-mono-tech text-[11px] text-txt3 tracking-wide mb-3">FOCUS</p>
       <div id="bbFocus" class="flex flex-wrap gap-2 font-mono-tech text-[11px] text-txt2"></div>
     </div>
+  </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section id="services" class="px-5 sm:px-8 py-20 border-t border-char2">
+  <div class="max-w-7xl mx-auto">
+    <div class="fade-up mb-10">
+      <p class="font-mono-tech text-xs text-green tracking-[0.2em] mb-2">04.5 // ENGAGEMENTS</p>
+      <h2 class="text-3xl sm:text-4xl font-bold">Services</h2>
+      <p class="text-txt2 mt-2 max-w-xl">Junior-level security help I can currently offer — labs, learning-backed, honestly scoped.</p>
+    </div>
+    <div id="servicesGrid" class="fade-up grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
   </div>
 </section>
 
@@ -484,10 +562,32 @@
 
 </main>
 
-<footer class="px-5 sm:px-8 py-10 border-t border-char2">
-  <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 font-mono-tech text-[11px] text-txt3">
-    <span>AHMED / SECURITY — Cybersecurity Portfolio</span>
-    <span>Built for authorized learning, labs &amp; research.</span>
+<footer class="border-t border-char2 bg-bg2/40">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 py-16">
+    <div class="grid md:grid-cols-4 gap-10 pb-10 border-b border-char2 font-mono-tech text-xs">
+      <div class="md:col-span-2 space-y-3">
+        <p class="text-txt1 text-base font-semibold">AHMED / SECURITY</p>
+        <p class="text-txt2 leading-relaxed max-w-md">Junior Penetration Tester building hands-on experience across web, network and mobile security — labs, training and early bug bounty practice.</p>
+        <div class="flex items-center gap-2 pt-1">
+          <span class="w-1.5 h-1.5 rounded-full bg-green status-dot"></span>
+          <span class="text-txt2">Based in Alexandria, Egypt • Open to opportunities</span>
+        </div>
+      </div>
+      <div>
+        <p class="text-green tracking-wide mb-3">NAVIGATION</p>
+        <ul id="footerNav" class="space-y-2 text-txt2"></ul>
+      </div>
+      <div>
+        <p class="text-green tracking-wide mb-3">DIRECT CHANNELS</p>
+        <div id="footerChannels" class="flex flex-col gap-2 text-txt2"></div>
+      </div>
+    </div>
+    <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono-tech text-[11px] text-txt3">
+      <span>© <span id="footerYear"></span> AHMED / SECURITY — Cybersecurity Portfolio</span>
+      <button id="btnBackTop" class="flex items-center gap-2 px-3 py-1.5 border border-char3 hover:border-green/60 hover:text-green transition-colors">
+        <span>Back to top</span><span>↑</span>
+      </button>
+    </div>
   </div>
 </footer>
 
@@ -711,6 +811,35 @@ const DATA = {
     { stage: "Current Direction", items: ["Junior Penetration Testing","Mobile Security","Bug Bounty","Security Labs"] }
   ],
 
+  education: {
+    status: "Currently Pursuing",
+    degree: "Bachelor's in Computer Science",
+    institution: "Damanhour University",
+    faculty: "Faculty of Computers & Information Science",
+    period: "Oct 2025 – May 2028",
+    location: "Damanhour, Egypt",
+    focus: "Software engineering foundations, algorithms and data structures, networking and operating systems — applied directly to security practice.",
+    pillars: [
+      { title:"Algorithms & Complexity", desc:"Problem solving foundations used in recon & automation" },
+      { title:"Networking & OS", desc:"TCP/IP, Linux/Windows internals behind every pentest" },
+      { title:"Software Fundamentals", desc:"Understanding how the systems being tested are built" }
+    ],
+    highlights: [
+      "Coursework supports hands-on security practice (networking, systems, algorithms)",
+      "Parallel practical training at ITI & DEPI alongside university study",
+      "Active in structured, lab-based cybersecurity training"
+    ]
+  },
+
+  services: [
+    { title:"Vulnerability Assessment (Labs)", icon:"🛰", desc:"Scanning and identifying vulnerabilities in authorized lab / practice environments using Nessus and Nmap.", tags:["Nessus","Nmap"] },
+    { title:"Web App Testing (Practice)", icon:"🌐", desc:"Manual testing of local practice apps for common web issues, using Burp Suite and the OWASP Top 10 as a guide.", tags:["Burp Suite","OWASP Top 10"] },
+    { title:"Network Recon & Enumeration", icon:"🛡", desc:"Host discovery, port/service enumeration and traffic analysis on home-lab or authorized ranges.", tags:["Nmap","Wireshark"] },
+    { title:"Security Documentation", icon:"📄", desc:"Clear write-ups of lab findings, reproduction steps and technical detail — the reporting half of the job.", tags:["Technical Writing"] },
+    { title:"Bug Bounty Support (Learning)", icon:"🐞", desc:"Asset discovery and endpoint enumeration practice as part of ongoing bug bounty training.", tags:["Recon","Disclosure"] },
+    { title:"CV / Portfolio Review", icon:"📋", desc:"Feedback on cybersecurity CVs and portfolios for students at a similar stage.", tags:["Career"] }
+  ],
+
   projects: [
     { name:"Smart Lab System", stack:"Vercel · Supabase", description:"A laboratory management web application, deployed after comprehensive functionality testing to ensure reliable uptime, secure authentication and seamless end-user access.",
       details:["Deployed on Vercel with a Supabase backend","Executed comprehensive functionality tests before release","Secure authentication and reliable end-user access"] },
@@ -776,6 +905,112 @@ const DATA = {
     }, { once:true });
     img.src = DATA.profile.photo_url;
   }
+
+  /* ---------- ADD-ON: theme toggle ---------- */
+  (function(){
+    const root = document.documentElement;
+    const saved = localStorage.getItem('ahmed-theme') || 'dark';
+    if(saved === 'light') root.setAttribute('data-theme','light');
+    const moon = document.getElementById('themeIconMoon');
+    const sun = document.getElementById('themeIconSun');
+    function sync(){
+      const isLight = root.getAttribute('data-theme') === 'light';
+      moon.classList.toggle('hidden', isLight);
+      sun.classList.toggle('hidden', !isLight);
+    }
+    sync();
+    document.getElementById('btnTheme').addEventListener('click', ()=>{
+      const isLight = root.getAttribute('data-theme') === 'light';
+      if(isLight){ root.removeAttribute('data-theme'); localStorage.setItem('ahmed-theme','dark'); }
+      else{ root.setAttribute('data-theme','light'); localStorage.setItem('ahmed-theme','light'); }
+      sync();
+    });
+  })();
+
+  /* ---------- ADD-ON: WhatsApp nav CTA ---------- */
+  document.getElementById('navWhatsApp').href = CONFIG.whatsappUrl || '#';
+
+  /* ---------- ADD-ON: Hero quick stats ---------- */
+  document.getElementById('statProjects').textContent = DATA.projects.length;
+  document.getElementById('statTools').textContent =
+    DATA.arsenal.categories.reduce((sum,c)=>sum + c.tools.length, 0) + '+';
+  document.getElementById('statCerts').textContent = DATA.certifications.length;
+
+  /* ---------- ADD-ON: Education card ---------- */
+  (function(){
+    const e = DATA.education;
+    document.getElementById('educationCard').innerHTML = `
+      <div class="flex flex-wrap items-start justify-between gap-4 mb-6">
+        <div>
+          <span class="font-mono-tech text-[11px] text-cyan border border-cyan/40 px-2.5 py-1">${e.status}</span>
+          <h3 class="text-xl sm:text-2xl font-bold text-txt1 mt-3">${e.degree}</h3>
+          <p class="text-green mt-1">${e.institution} — ${e.faculty}</p>
+        </div>
+        <div class="font-mono-tech text-[11px] text-txt2 flex flex-col gap-2 items-end">
+          <span class="border border-char3 px-2.5 py-1">${e.period}</span>
+          <span class="border border-char3 px-2.5 py-1">${e.location}</span>
+        </div>
+      </div>
+      <p class="text-txt2 text-sm leading-relaxed border-l-2 border-green/40 pl-4 mb-6">${e.focus}</p>
+      <div class="grid sm:grid-cols-3 gap-3 mb-6">
+        ${e.pillars.map(p=>`
+          <div class="border border-char2 bg-bg2/60 p-4">
+            <p class="font-mono-tech text-[11px] text-green">${p.title}</p>
+            <p class="text-[11px] text-txt3 mt-1">${p.desc}</p>
+          </div>`).join('')}
+      </div>
+      <div class="pt-4 border-t border-char2 space-y-2">
+        ${e.highlights.map(h=>`
+          <div class="flex items-start gap-2.5 text-sm text-txt2">
+            <span class="text-green shrink-0">▸</span><span>${h}</span>
+          </div>`).join('')}
+      </div>`;
+  })();
+
+  /* ---------- ADD-ON: Services grid ---------- */
+  (function(){
+    document.getElementById('servicesGrid').innerHTML = DATA.services.map(s=>`
+      <div class="card p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-2xl">${s.icon}</span>
+          </div>
+          <h3 class="text-base font-semibold text-txt1">${s.title}</h3>
+          <p class="text-sm text-txt2 leading-relaxed mt-2">${s.desc}</p>
+          <div class="flex flex-wrap gap-1.5 mt-4">
+            ${s.tags.map(t=>`<span class="font-mono-tech text-[10px] border border-char3 text-txt2 px-2 py-0.5">${t}</span>`).join('')}
+          </div>
+        </div>
+        <a href="${CONFIG.whatsappUrl}?text=${encodeURIComponent('Hi Ahmed, I\'m interested in: ' + s.title)}"
+           target="_blank" rel="noopener"
+           class="mt-5 pt-4 border-t border-char2 flex items-center justify-between text-xs font-mono-tech text-txt2 hover:text-green transition-colors">
+          <span>Inquire on WhatsApp</span><span>→</span>
+        </a>
+      </div>`).join('');
+  })();
+
+  /* ---------- ADD-ON: Footer nav + channels ---------- */
+  (function(){
+    const navItems = [
+      ['Home','#home'],['Profile','#profile'],['Education','#education'],['Arsenal','#arsenal'],
+      ['Bug Bounty','#bugbounty'],['Services','#services'],['Projects','#projects'],
+      ['Experience','#experience'],['Contact','#contact']
+    ];
+    document.getElementById('footerNav').innerHTML = navItems.map(([label,href])=>
+      `<li><a href="${href}" class="hover:text-green transition-colors">${label}</a></li>`).join('');
+
+    const channels = [
+      CONFIG.whatsappUrl ? ['WhatsApp', CONFIG.whatsappUrl] : null,
+      CONFIG.email ? ['Email', 'mailto:'+CONFIG.email] : null,
+      CONFIG.githubUsername ? ['GitHub', 'https://github.com/'+CONFIG.githubUsername] : null,
+      CONFIG.linkedinUrl ? ['LinkedIn', CONFIG.linkedinUrl] : null,
+    ].filter(Boolean);
+    document.getElementById('footerChannels').innerHTML = channels.map(([label,url])=>
+      `<a href="${url}" target="_blank" rel="noopener" class="hover:text-green transition-colors">${label}</a>`).join('');
+
+    document.getElementById('footerYear').textContent = new Date().getFullYear();
+    document.getElementById('btnBackTop').addEventListener('click', ()=>window.scrollTo({top:0,behavior:'smooth'}));
+  })();
 
   /* ---------- Boot sequence ---------- */
   const bootLines = [
@@ -1272,6 +1507,8 @@ const DATA = {
     const commands = [
       { label:'Navigate Home', href:'#home' },
       { label:'Security Profile', href:'#profile' },
+      { label:'Education', href:'#education' },
+      { label:'Services', href:'#services' },
       { label:'Attack Surface', href:'#attack-surface' },
       { label:'Arsenal', href:'#arsenal' },
       { label:'Bug Bounty', href:'#bugbounty' },
