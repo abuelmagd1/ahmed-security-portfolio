@@ -231,7 +231,8 @@
       <div class="mt-9 flex flex-wrap gap-4">
         <a href="#projects" class="px-5 py-3 bg-green text-bg1 font-mono-tech text-xs tracking-wide font-semibold hover:bg-green-bright transition-colors">[ EXPLORE SECURITY WORK ]</a>
         <a href="#profile" class="px-5 py-3 border border-char3 text-txt1 font-mono-tech text-xs tracking-wide hover:border-green/60 hover:text-green transition-colors">[ VIEW PROFILE ]</a>
-        <a href="AbuElmagd.pdf" target="_blank" rel="noopener" class="px-5 py-3 border border-char3 text-txt1 font-mono-tech text-xs tracking-wide hover:border-green/60 hover:text-green transition-colors">[ DOWNLOAD CV ]</a>
+        <a href="AbuElmagd.pdf" target="_blank" rel="noopener" onclick="openViewer('pdf','AbuElmagd.pdf','Ahmed Abuelmagd — CV'); return false;" class="px-5 py-3 border border-char3 text-txt1 font-mono-tech text-xs tracking-wide hover:border-green/60 hover:text-green transition-colors">[ VIEW CV ]</a>
+        <a href="AbuElmagd.pdf" download class="px-5 py-3 border border-char3 text-txt1 font-mono-tech text-xs tracking-wide hover:border-green/60 hover:text-green transition-colors">[ DOWNLOAD CV ]</a>
       </div>
       <p class="mt-4 font-mono-tech text-[10px] text-txt3">Junior level — actively learning and building hands-on experience, not claiming professional/expert-level engagements.</p>
     </div>
@@ -476,6 +477,20 @@
         <span class="hidden sm:inline">ESC</span>
       </div>
       <ul id="paletteList" class="max-h-80 overflow-y-auto font-mono-tech text-sm"></ul>
+    </div>
+  </div>
+</div>
+
+<!-- ================= FILE VIEWER ================= -->
+<div id="fileViewer" class="fixed inset-0 z-[85] hidden">
+  <div id="fileViewerOverlay" class="absolute inset-0 bg-bg1/90 backdrop-blur-sm"></div>
+  <div class="absolute inset-0 flex items-center justify-center p-3 sm:p-8">
+    <div class="relative w-full max-w-4xl max-h-[92vh] bg-bg2 border border-green/30 glow-border flex flex-col">
+      <div class="flex items-center justify-between gap-3 px-4 sm:px-5 py-3 border-b border-char2">
+        <p id="fileViewerTitle" class="font-mono-tech text-xs text-green tracking-wide truncate"></p>
+        <button id="fileViewerClose" class="text-txt3 hover:text-green font-mono-tech text-xs border border-char3 px-2 py-1 shrink-0" aria-label="Close">ESC ✕</button>
+      </div>
+      <div id="fileViewerBody" class="flex-1 overflow-auto p-3 sm:p-5 flex items-center justify-center bg-bg1"></div>
     </div>
   </div>
 </div>
@@ -1009,7 +1024,10 @@ const DATA = {
           <span class="text-green font-mono-tech text-lg certChevron">+</span>
         </button>
         <div class="certBody hidden mt-4 pt-4 border-t border-char2 font-mono-tech text-xs text-txt3">
-          ${c.image_url ? `<img src="${c.image_url}" alt="${c.title} certificate" class="w-full border border-char3" loading="lazy" />` : 'Certificate image will be added here.'}
+          ${c.image_url ? `
+            <img src="${c.image_url}" alt="${c.title} certificate" class="w-full max-h-40 object-cover object-top border border-char3 cursor-pointer hover:border-green/60 transition-colors" loading="lazy" />
+            <button class="certViewBtn mt-3 text-green hover:underline">VIEW CERTIFICATE →</button>
+          ` : 'Certificate image will be added here.'}
         </div>
       </div>
     `).join('');
@@ -1019,6 +1037,15 @@ const DATA = {
       body.classList.toggle('hidden');
       chev.textContent = body.classList.contains('hidden') ? '+' : '–';
     }));
+    grid.querySelectorAll('.card').forEach((card,i)=>{
+      const c = DATA.certifications[i];
+      if(!c.image_url) return;
+      const img = card.querySelector('.certBody img');
+      const viewBtn = card.querySelector('.certViewBtn');
+      const open = ()=>openViewer('image', c.image_url, `${c.org} — ${c.title}`);
+      img.addEventListener('click', open);
+      viewBtn.addEventListener('click', open);
+    });
   })();
 
   /* ---------- Contact + socials ---------- */
@@ -1133,6 +1160,34 @@ const DATA = {
       if((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==='k'){ e.preventDefault(); palette.classList.contains('hidden') ? openPalette() : closePalette(); }
       if(e.key==='Escape'){ closePalette(); closeTerminal(); }
     });
+  })();
+
+  /* ---------- File Viewer (CV + certificates) ---------- */
+  (function(){
+    const viewer = document.getElementById('fileViewer');
+    const overlay = document.getElementById('fileViewerOverlay');
+    const closeBtn = document.getElementById('fileViewerClose');
+    const titleEl = document.getElementById('fileViewerTitle');
+    const bodyEl = document.getElementById('fileViewerBody');
+
+    window.openViewer = function(type, src, title){
+      titleEl.textContent = title || '';
+      if(type === 'pdf'){
+        bodyEl.innerHTML = `<iframe src="${src}" title="${title||''}" class="w-full h-[78vh] bg-white border-0"></iframe>`;
+      } else {
+        bodyEl.innerHTML = `<img src="${src}" alt="${title||''}" class="max-w-full max-h-[78vh] object-contain" />`;
+      }
+      viewer.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    };
+    window.closeViewer = function(){
+      viewer.classList.add('hidden');
+      bodyEl.innerHTML = '';
+      document.body.style.overflow = '';
+    };
+    closeBtn.addEventListener('click', closeViewer);
+    overlay.addEventListener('click', closeViewer);
+    document.addEventListener('keydown', (e)=>{ if(e.key==='Escape' && !viewer.classList.contains('hidden')) closeViewer(); });
   })();
 
   /* ---------- Terminal ---------- */
