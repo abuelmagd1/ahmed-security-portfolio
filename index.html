@@ -1040,13 +1040,15 @@ const DATA = {
             <p class="font-mono-tech text-[10px] text-txt3 tracking-wide">${c.org}</p>
             <h3 class="text-base font-semibold text-txt1 mt-1">${c.title}</h3>
           </div>
-          <span class="text-green font-mono-tech text-lg certChevron">+</span>
+          <div class="flex items-center gap-2 shrink-0">
+            ${!c.image_url ? `<span class="font-mono-tech text-[10px] text-cyan border border-cyan/40 px-2 py-1 whitespace-nowrap">IN PROCESS</span>` : ''}
+            <span class="text-green font-mono-tech text-lg certChevron">+</span>
+          </div>
         </button>
         <div class="certBody hidden mt-4 pt-4 border-t border-char2 font-mono-tech text-xs text-txt3">
           ${c.image_url ? `
-            <img src="${c.image_url}" alt="${c.title} certificate" class="w-full max-h-40 object-cover object-top border border-char3 cursor-pointer hover:border-green/60 transition-colors" loading="lazy" />
-            <button class="certViewBtn mt-3 text-green hover:underline">VIEW CERTIFICATE →</button>
-          ` : 'Certificate image will be added here.'}
+            <img src="${c.image_url}" alt="${c.title} certificate" class="w-full max-h-[420px] object-contain bg-bg1 border border-char3 cursor-pointer hover:border-green/60 transition-colors" loading="lazy" />
+          ` : ''}
         </div>
       </div>
     `).join('');
@@ -1060,10 +1062,7 @@ const DATA = {
       const c = DATA.certifications[i];
       if(!c.image_url) return;
       const img = card.querySelector('.certBody img');
-      const viewBtn = card.querySelector('.certViewBtn');
-      const open = ()=>openViewer('image', c.image_url, `${c.org} — ${c.title}`);
-      img.addEventListener('click', open);
-      viewBtn.addEventListener('click', open);
+      img.addEventListener('click', ()=>openViewer('image', c.image_url, `${c.org} — ${c.title}`));
     });
   })();
 
