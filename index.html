@@ -189,28 +189,6 @@
   html[data-theme="light"] #fxCanvas{ opacity:.28; }
   main, header, footer, .noise-overlay, #scrollProgressTrack{ position:relative; z-index:1; }
 
-  /* ==== ADD-ON: custom cursor (desktop, fine pointer only) ==== */
-  @media (hover:hover) and (pointer:fine){
-    body.cursor-ready, body.cursor-ready a, body.cursor-ready button, body.cursor-ready [role="button"]{ cursor:none; }
-    #cursorDot, #cursorRing{
-      position:fixed; top:0; left:0; pointer-events:none;
-      border-radius:9999px; transform:translate(-50%,-50%);
-      will-change:transform; z-index:95;
-    }
-    #cursorDot{ width:5px; height:5px; background:#00FF88; box-shadow:0 0 8px 1px rgba(0,255,136,.8); transition:opacity .2s ease; }
-    #cursorRing{
-      width:32px; height:32px; border:1px solid rgba(0,255,136,.55);
-      transition:width .18s ease, height .18s ease, border-color .18s ease, background-color .18s ease, opacity .2s ease;
-    }
-    #cursorRing::before, #cursorRing::after{ content:''; position:absolute; background:rgba(0,255,136,.55); }
-    #cursorRing::before{ left:50%; top:-5px; width:1px; height:4px; transform:translateX(-50%); }
-    #cursorRing::after{ left:50%; bottom:-5px; width:1px; height:4px; transform:translateX(-50%); }
-    #cursorRing.is-active{ width:52px; height:52px; border-color:rgba(0,255,136,.9); background:rgba(0,255,136,.08); }
-  }
-  @media (hover:none), (pointer:coarse){
-    #cursorDot, #cursorRing{ display:none; }
-  }
-
   /* ==== ADD-ON: magnetic tilt cards ==== */
   .tilt-card{ transform-style:preserve-3d; will-change:transform; position:relative; }
   .tilt-card .tilt-shine{
@@ -282,10 +260,6 @@
 
 <!-- ================= AMBIENT CONSTELLATION BACKGROUND ================= -->
 <canvas id="fxCanvas" aria-hidden="true"></canvas>
-
-<!-- ================= CUSTOM CURSOR ================= -->
-<div id="cursorDot" aria-hidden="true"></div>
-<div id="cursorRing" aria-hidden="true"></div>
 
 <!-- ================= SCROLL PROGRESS ================= -->
 <div id="scrollProgressTrack" class="fixed top-0 left-0 right-0 h-[3px] z-[70] pointer-events-none">
@@ -1364,33 +1338,6 @@ const DATA = {
 
     resize();
     loop();
-  })();
-
-  /* ---------- Custom cursor (desktop only) ---------- */
-  (function(){
-    if(prefersReducedMotion) return;
-    const isFine = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
-    if(!isFine) return;
-    const dot = document.getElementById('cursorDot');
-    const ring = document.getElementById('cursorRing');
-    if(!dot || !ring) return;
-    document.body.classList.add('cursor-ready');
-    let rx = 0, ry = 0, tx = 0, ty = 0;
-    window.addEventListener('mousemove', (e)=>{
-      dot.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%,-50%)`;
-      tx = e.clientX; ty = e.clientY;
-    });
-    (function follow(){
-      rx += (tx-rx) * 0.18; ry += (ty-ry) * 0.18;
-      ring.style.transform = `translate(${rx}px, ${ry}px) translate(-50%,-50%)`;
-      requestAnimationFrame(follow);
-    })();
-    document.querySelectorAll('a, button, [role="button"], input, textarea, .card, .tilt-card').forEach(el=>{
-      el.addEventListener('mouseenter', ()=>ring.classList.add('is-active'));
-      el.addEventListener('mouseleave', ()=>ring.classList.remove('is-active'));
-    });
-    document.addEventListener('mouseleave', ()=>{ dot.style.opacity='0'; ring.style.opacity='0'; });
-    document.addEventListener('mouseenter', ()=>{ dot.style.opacity='1'; ring.style.opacity='1'; });
   })();
 
   /* ---------- Magnetic tilt on cards ---------- */
