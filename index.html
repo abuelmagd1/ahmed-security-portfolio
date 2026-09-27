@@ -118,6 +118,15 @@
   .node-pulse{ animation: pulseNode 2.6s ease-in-out infinite; }
   @keyframes pulseNode{ 0%,100%{ opacity:.55; } 50%{ opacity:1; } }
 
+  #floatBadgeStatus{ animation: floatY1 4s ease-in-out infinite; }
+  #floatBadgeFocus{ animation: floatY2 5s ease-in-out infinite; animation-delay:.6s; }
+  @keyframes floatY1{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-7px); } }
+  @keyframes floatY2{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(7px); } }
+
+  /* nav active link */
+  .nav-active{ color:#00FF88 !important; }
+  .nav-active::after{ content:''; }
+
   .link-line{ stroke-dasharray: 4 6; animation: dashMove 3.2s linear infinite; }
   @keyframes dashMove{ to{ stroke-dashoffset:-100; } }
 
@@ -137,6 +146,11 @@
 <body class="bg-bg1 text-txt1 antialiased">
 
 <div class="noise-overlay"></div>
+
+<!-- ================= SCROLL PROGRESS ================= -->
+<div id="scrollProgressTrack" class="fixed top-0 left-0 right-0 h-[3px] z-[70] pointer-events-none">
+  <div id="scrollProgressBar" class="h-full bg-gradient-to-r from-green via-green-bright to-cyan shadow-[0_0_10px_rgba(0,255,136,0.7)] transition-[width] duration-150 ease-out" style="width:0%"></div>
+</div>
 
 <!-- ================= BOOT SEQUENCE ================= -->
 <div id="bootOverlay" class="fixed inset-0 z-[100] bg-bg1 flex items-center justify-center px-6">
@@ -205,9 +219,20 @@
   <div class="absolute inset-0 grid-backdrop"></div>
   <div class="max-w-7xl mx-auto relative grid lg:grid-cols-2 gap-14 items-center">
     <div class="fade-up">
-      <div id="heroAvatarRing" class="w-36 h-36 sm:w-44 sm:h-44 lg:w-48 lg:h-48 rounded-full border-2 border-green/60 shadow-[0_0_40px_-6px_rgba(0,255,136,0.6)] overflow-hidden bg-char1 flex items-center justify-center mb-7">
-        <span id="heroAvatarInitial" class="text-5xl sm:text-6xl font-bold text-green font-mono-tech">A</span>
-        <img id="heroAvatarImg" src="" alt="Profile photo" class="hidden w-full h-full object-cover" />
+      <div class="relative inline-block mb-7">
+        <div id="heroAvatarRing" class="w-36 h-36 sm:w-44 sm:h-44 lg:w-48 lg:h-48 rounded-full border-2 border-green/60 shadow-[0_0_40px_-6px_rgba(0,255,136,0.6)] overflow-hidden bg-char1 flex items-center justify-center">
+          <span id="heroAvatarInitial" class="text-5xl sm:text-6xl font-bold text-green font-mono-tech">A</span>
+          <img id="heroAvatarImg" src="" alt="Profile photo" class="hidden w-full h-full object-cover" />
+        </div>
+        <!-- Floating status badge -->
+        <div id="floatBadgeStatus" class="hidden sm:flex absolute -top-3 -right-8 items-center gap-2 px-3 py-1.5 rounded-full bg-bg2/95 border border-green/40 shadow-lg backdrop-blur-md">
+          <span class="w-1.5 h-1.5 rounded-full bg-green animate-ping"></span>
+          <span class="font-mono-tech text-[10px] text-txt1 whitespace-nowrap">OPEN TO OPPORTUNITIES</span>
+        </div>
+        <!-- Floating focus badge -->
+        <div id="floatBadgeFocus" class="hidden sm:flex absolute -bottom-3 -left-8 items-center gap-2 px-3 py-1.5 rounded-full bg-bg2/95 border border-cyan/40 shadow-lg backdrop-blur-md">
+          <span class="font-mono-tech text-[10px] text-cyan whitespace-nowrap">JUNIOR // ACTIVELY LEARNING</span>
+        </div>
       </div>
       <p id="heroRole" class="font-mono-tech text-xs tracking-[0.2em] text-green mb-3">JUNIOR PENETRATION TESTER</p>
       <h1 id="heroName" class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-[1.08] tracking-tight text-txt1">
@@ -495,6 +520,36 @@
   </div>
 </div>
 
+<!-- ================= PROJECT MODAL ================= -->
+<div id="projectModal" class="fixed inset-0 z-[85] hidden">
+  <div id="projectModalOverlay" class="absolute inset-0 bg-bg1/90 backdrop-blur-md"></div>
+  <div class="absolute inset-0 flex items-center justify-center p-3 sm:p-6 md:p-10 overflow-y-auto">
+    <div class="relative w-full max-w-3xl my-auto bg-bg2 border border-green/30 glow-border">
+      <div class="sticky top-0 flex items-center justify-between gap-3 px-5 py-4 border-b border-char2 bg-bg2/95 backdrop-blur-md">
+        <div class="flex items-center gap-3 min-w-0">
+          <span id="pmCategory" class="font-mono-tech text-[10px] text-green border border-green/40 px-2.5 py-1 whitespace-nowrap">PROJECT</span>
+          <h3 id="pmTitle" class="text-lg font-semibold text-txt1 truncate"></h3>
+        </div>
+        <button id="projectModalClose" class="text-txt3 hover:text-green font-mono-tech text-xs border border-char3 px-2 py-1 shrink-0" aria-label="Close">ESC ✕</button>
+      </div>
+      <div class="p-6 sm:p-8 space-y-6">
+        <div>
+          <p class="font-mono-tech text-[11px] text-txt3 tracking-wide mb-2">OVERVIEW</p>
+          <p id="pmDescription" class="text-sm sm:text-base text-txt2 leading-relaxed"></p>
+        </div>
+        <div>
+          <p class="font-mono-tech text-[11px] text-green tracking-wide mb-3">KEY POINTS</p>
+          <ul id="pmDetails" class="space-y-2"></ul>
+        </div>
+        <div class="pt-4 border-t border-char2">
+          <p class="font-mono-tech text-[11px] text-txt3 tracking-wide mb-3">STACK / TOOLS</p>
+          <div id="pmStack" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ================= TERMINAL ================= -->
 <button id="btnTerminal" class="fixed bottom-5 right-5 z-40 w-12 h-12 border border-char3 bg-bg2 text-green hover:border-green/60 transition-colors flex items-center justify-center font-mono-tech" aria-label="Open terminal">&gt;_</button>
 
@@ -770,6 +825,44 @@ const DATA = {
     else{ nav.classList.remove('shadow-[0_8px_30px_-20px_rgba(0,255,136,0.35)]'); }
   }, { passive:true });
 
+  /* ---------- Scroll progress bar ---------- */
+  (function(){
+    const bar = document.getElementById('scrollProgressBar');
+    function update(){
+      const total = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = total > 0 ? (window.scrollY / total) * 100 : 0;
+      bar.style.width = pct + '%';
+    }
+    window.addEventListener('scroll', update, { passive:true });
+    window.addEventListener('resize', update);
+    update();
+  })();
+
+  /* ---------- Scrollspy: highlight active nav link ---------- */
+  (function(){
+    const navLinks = Array.from(document.querySelectorAll('nav a[href^="#"]'));
+    if(!navLinks.length) return;
+    const sectionIds = Array.from(new Set(navLinks.map(a=>a.getAttribute('href').slice(1))));
+    const sections = sectionIds.map(id=>document.getElementById(id)).filter(Boolean);
+
+    function setActive(id){
+      navLinks.forEach(a=>{
+        a.classList.toggle('nav-active', a.getAttribute('href') === '#' + id);
+      });
+    }
+
+    function onScroll(){
+      const pos = window.scrollY + 120;
+      let current = sections[0] && sections[0].id;
+      for(const sec of sections){
+        if(sec.offsetTop <= pos) current = sec.id;
+      }
+      if(current) setActive(current);
+    }
+    window.addEventListener('scroll', onScroll, { passive:true });
+    onScroll();
+  })();
+
   const btnMenu = document.getElementById('btnMenu');
   const mobileMenu = document.getElementById('mobileMenu');
   btnMenu.addEventListener('click', ()=>{
@@ -976,16 +1069,54 @@ const DATA = {
   /* ---------- Projects ---------- */
   (function(){
     const grid = document.getElementById('projectsGrid');
-    grid.innerHTML = DATA.projects.map(p=>`
-      <div class="card p-6">
-        <p class="font-mono-tech text-[10px] text-green tracking-wide mb-1">${p.stack}</p>
+    grid.innerHTML = DATA.projects.map((p,i)=>`
+      <div class="card p-6 cursor-pointer projectCard" data-idx="${i}">
+        <div class="flex items-start justify-between gap-3 mb-1">
+          <p class="font-mono-tech text-[10px] text-green tracking-wide">${p.stack}</p>
+          <span class="font-mono-tech text-[10px] text-txt3 border border-char3 px-2 py-0.5 whitespace-nowrap group-hover:text-green">VIEW →</span>
+        </div>
         <h3 class="text-lg font-semibold text-txt1 mb-2">${p.name}</h3>
         <p class="text-sm text-txt2 leading-relaxed mb-3">${p.description}</p>
         <ul class="space-y-1">
-          ${p.details.map(d=>`<li class="text-sm text-txt2 leading-relaxed">— ${d}</li>`).join('')}
+          ${p.details.slice(0,2).map(d=>`<li class="text-sm text-txt2 leading-relaxed">— ${d}</li>`).join('')}
+          ${p.details.length > 2 ? `<li class="text-sm text-green/80 leading-relaxed">+ ${p.details.length - 2} more — click to view details</li>` : ''}
         </ul>
       </div>
     `).join('');
+
+    /* Project detail modal */
+    const modal = document.getElementById('projectModal');
+    const modalOverlay = document.getElementById('projectModalOverlay');
+    const modalClose = document.getElementById('projectModalClose');
+    const pmCategory = document.getElementById('pmCategory');
+    const pmTitle = document.getElementById('pmTitle');
+    const pmDescription = document.getElementById('pmDescription');
+    const pmDetails = document.getElementById('pmDetails');
+    const pmStack = document.getElementById('pmStack');
+
+    function openProjectModal(p){
+      pmCategory.textContent = (p.stack.split('·')[0] || 'PROJECT').trim().toUpperCase();
+      pmTitle.textContent = p.name;
+      pmDescription.textContent = p.description;
+      pmDetails.innerHTML = p.details.map(d=>`
+        <li class="flex items-start gap-2.5 text-sm text-txt2 leading-relaxed">
+          <span class="text-green shrink-0">▸</span><span>${d}</span>
+        </li>`).join('');
+      pmStack.innerHTML = p.stack.split('·').map(s=>`
+        <span class="font-mono-tech text-[11px] border border-char3 text-txt1 px-2.5 py-1">${s.trim()}</span>`).join('');
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeProjectModal(){
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+    grid.querySelectorAll('.projectCard').forEach(card=>{
+      card.addEventListener('click', ()=>openProjectModal(DATA.projects[+card.dataset.idx]));
+    });
+    modalOverlay.addEventListener('click', closeProjectModal);
+    modalClose.addEventListener('click', closeProjectModal);
+    document.addEventListener('keydown', (e)=>{ if(e.key==='Escape' && !modal.classList.contains('hidden')) closeProjectModal(); });
   })();
 
   /* ---------- Methodology ---------- */
