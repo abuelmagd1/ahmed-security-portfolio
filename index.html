@@ -536,7 +536,12 @@ const DATA = {
     role: "Junior Penetration Tester",
     university: "Damanhour University — Faculty of Computers & Information Science (Oct 2025 – May 2028)",
     location: "Damanhour, Egypt",
-    photo_url: "data:image/jpeg;base64,PLACEHOLDER",
+    // NOTE: point this at the actual image file you deploy next to this
+    // HTML file (e.g. upload profile.jpg alongside index.html in the
+    // same Cloudflare Pages/Workers assets folder). If you'd rather
+    // embed the picture directly with no separate file, replace this
+    // with a full "data:image/jpeg;base64,...." string instead.
+    photo_url: "profile.jpg",
     focus: ["Web Application Security","Network Security","Mobile Security","Vulnerability Assessment","Bug Bounty"]
   },
 
@@ -669,10 +674,10 @@ const DATA = {
   ],
 
   certifications: [
-    { org:"IBM SkillsBuild", title:"Cybersecurity Fundamentals", image_url:"data:image/jpeg;base64,PLACEHOLDER" },
-    { org:"Huawei ICT Academy", title:"HCCDA-Tech Essentials", image_url:"data:image/jpeg;base64,PLACEHOLDER" },
+    { org:"IBM SkillsBuild", title:"Cybersecurity Fundamentals" },
+    { org:"Huawei ICT Academy", title:"HCCDA-Tech Essentials" },
     { org:"Information Technology Institute (ITI)", title:"Cybersecurity Training Program (eJPT Track)" },
-    { org:"ITI", title:"Cybersecurity 120 Hours Course", image_url:"data:image/jpeg;base64,PLACEHOLDER" },
+    { org:"ITI", title:"Cybersecurity 120 Hours Course" },
     { org:"INE / eLearnSecurity", title:"eJPT — Junior Penetration Tester (in progress)" }
   ],
 
@@ -704,9 +709,17 @@ const DATA = {
   document.getElementById('heroAvatarInitial').textContent = (DATA.profile.name.trim()[0] || 'A').toUpperCase();
   if(DATA.profile.photo_url){
     const img = document.getElementById('heroAvatarImg');
+    // If the photo fails to load (e.g. the file wasn't deployed), keep
+    // showing the initial-letter fallback instead of a broken image icon.
+    img.addEventListener('error', ()=>{
+      img.classList.add('hidden');
+      document.getElementById('heroAvatarInitial').classList.remove('hidden');
+    }, { once:true });
+    img.addEventListener('load', ()=>{
+      img.classList.remove('hidden');
+      document.getElementById('heroAvatarInitial').classList.add('hidden');
+    }, { once:true });
     img.src = DATA.profile.photo_url;
-    img.classList.remove('hidden');
-    document.getElementById('heroAvatarInitial').classList.add('hidden');
   }
 
   /* ---------- Boot sequence ---------- */
