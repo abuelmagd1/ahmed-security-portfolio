@@ -160,9 +160,46 @@
   }
   #navWhatsApp:hover{ background:#39FF88; }
 
-  .heroStat{ text-align:center; }
-  .heroStat p.num{ font-family:'JetBrains Mono',monospace; font-size:22px; font-weight:700; color:#00FF88; }
-  .heroStat p.lbl{ font-size:11px; color:#A7B0B0; margin-top:2px; }
+  /* ==== HERO LIVE-METRICS PANEL ==== */
+  .statPanel{
+    position:relative; max-width:34rem; overflow:hidden;
+    border:1px solid #171B1B;
+    background:linear-gradient(180deg, rgba(12,15,15,.9), rgba(8,10,10,.9));
+    box-shadow:0 0 0 1px rgba(0,255,136,.06), 0 18px 40px -24px rgba(0,255,136,.35);
+  }
+  .statPanel::before, .statPanel::after{
+    content:''; position:absolute; width:12px; height:12px; pointer-events:none; z-index:2;
+    border:2px solid #00FF88;
+  }
+  .statPanel::before{ top:-1px; left:-1px; border-right:0; border-bottom:0; }
+  .statPanel::after{ bottom:-1px; right:-1px; border-left:0; border-top:0; }
+  .statHead{
+    display:flex; align-items:center; gap:8px; padding:9px 14px; border-bottom:1px solid #171B1B;
+    font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.18em; color:#A7B0B0;
+  }
+  .statHead .dot{ width:6px; height:6px; border-radius:9999px; background:#00FF88; box-shadow:0 0 8px 2px rgba(0,255,136,.7); animation:statPulse 2s ease-in-out infinite; }
+  .statHead .right{ margin-left:auto; color:#6F7979; }
+  @keyframes statPulse{ 0%,100%{ opacity:1; } 50%{ opacity:.35; } }
+  .statGrid{ position:relative; display:grid; grid-template-columns:repeat(3,1fr); }
+  .statSweep{
+    position:absolute; top:0; bottom:0; left:-30%; width:30%; pointer-events:none;
+    background:linear-gradient(90deg, transparent, rgba(0,255,136,.10), transparent);
+    animation:statSweep 4.5s ease-in-out infinite;
+  }
+  @keyframes statSweep{ 0%{ left:-30%; } 100%{ left:110%; } }
+  .heroStat{ position:relative; text-align:center; padding:18px 8px 16px; transition:background-color .25s ease; }
+  .heroStat + .heroStat{ border-left:1px solid #171B1B; }
+  .heroStat:hover{ background:rgba(0,255,136,.05); }
+  .heroStat .statIcon{ display:inline-flex; color:#00FF88; opacity:.85; margin-bottom:8px; transition:transform .25s ease, opacity .25s ease; }
+  .heroStat:hover .statIcon{ transform:translateY(-2px) scale(1.1); opacity:1; }
+  .heroStat p.num{ font-family:'JetBrains Mono',monospace; font-size:32px; line-height:1; font-weight:700; color:#00FF88; text-shadow:0 0 18px rgba(0,255,136,.45); }
+  #statTools::after{ content:'+'; font-size:.6em; margin-left:2px; opacity:.8; }
+  .heroStat p.lbl{ font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.2em; color:#A7B0B0; margin-top:8px; }
+  @media (max-width:420px){
+    .heroStat{ padding:14px 4px 12px; }
+    .heroStat p.num{ font-size:26px; }
+    .heroStat p.lbl{ font-size:9px; letter-spacing:.14em; }
+  }
 
   /* ==== ADD-ON: ambient constellation canvas ==== */
   #fxCanvas{
@@ -387,10 +424,28 @@
         <a href="AbuElmagd.pdf" download class="px-5 py-3 border border-char3 text-txt1 font-mono-tech text-xs tracking-wide hover:border-green/60 hover:text-green transition-colors">[ DOWNLOAD CV ]</a>
       </div>
       <p class="mt-4 font-mono-tech text-[10px] text-txt3">Junior level — actively learning and building hands-on experience, not claiming professional/expert-level engagements.</p>
-      <div class="fade-up mt-8 grid grid-cols-3 gap-4 max-w-sm">
-        <div class="heroStat"><p class="num" id="statProjects">0</p><p class="lbl">PROJECTS</p></div>
-        <div class="heroStat"><p class="num" id="statTools">0</p><p class="lbl">TOOLS</p></div>
-        <div class="heroStat"><p class="num" id="statCerts">0</p><p class="lbl">TRAININGS</p></div>
+      <div class="fade-up statPanel mt-8">
+        <div class="statHead">
+          <span class="dot"></span><span>LIVE METRICS</span><span class="right">// PORTFOLIO</span>
+        </div>
+        <div class="statGrid">
+          <div class="heroStat">
+            <span class="statIcon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg></span>
+            <p class="num" id="statProjects">0</p>
+            <p class="lbl">PROJECTS</p>
+          </div>
+          <div class="heroStat">
+            <span class="statIcon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="m6.5 9.5 3 2.5-3 2.5M12 15h5"/></svg></span>
+            <p class="num" id="statTools">0</p>
+            <p class="lbl">TOOLS</p>
+          </div>
+          <div class="heroStat">
+            <span class="statIcon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"/><path d="m8.5 13.5-1.5 7 5-3 5 3-1.5-7"/></svg></span>
+            <p class="num" id="statCerts">0</p>
+            <p class="lbl">TRAININGS</p>
+          </div>
+          <span class="statSweep" aria-hidden="true"></span>
+        </div>
       </div>
     </div>
 
@@ -663,7 +718,7 @@
         <p class="text-txt2 leading-relaxed max-w-md">Junior Penetration Tester building hands-on experience across web, network and mobile security — labs, training and early bug bounty practice.</p>
         <div class="flex items-center gap-2 pt-1">
           <span class="w-1.5 h-1.5 rounded-full bg-green status-dot"></span>
-          <span class="text-txt2">Based in Alexandria, Egypt • Open to opportunities</span>
+          <span class="text-txt2">Based in Damanhour, Egypt • Open to opportunities</span>
         </div>
       </div>
       <div>
@@ -1015,7 +1070,7 @@ const DATA = {
   /* ---------- ADD-ON: Hero quick stats ---------- */
   document.getElementById('statProjects').textContent = DATA.projects.length;
   document.getElementById('statTools').textContent =
-    DATA.arsenal.categories.reduce((sum,c)=>sum + c.tools.length, 0) + '+';
+    DATA.arsenal.categories.reduce((sum,c)=>sum + c.tools.length, 0);
   document.getElementById('statCerts').textContent = DATA.certifications.length;
 
   /* ---------- ADD-ON: Education card ---------- */
