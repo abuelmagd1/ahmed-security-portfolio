@@ -328,6 +328,19 @@
     #pmTitle{ white-space:normal; font-size:1rem; } #pmCategory{ display:none; }
     #pmExtra img{ width:100%; height:auto; }
   }
+
+  /* ==== interactive projects ==== */
+  [hidden]{ display:none !important; }
+  #projectFilters{ display:flex; gap:8px; overflow-x:auto; margin-bottom:20px; }
+  #projectFilters button{ flex:none; border:1px solid #202525; padding:9px 16px; font:11px 'JetBrains Mono',monospace; color:#A7B0B0; }
+  #projectFilters button[aria-pressed=true]{ border-color:#00FF88; color:#00FF88; }
+  .bridgeViz{ padding:22px; font-family:'JetBrains Mono',monospace; font-size:12px; }
+  .bridgeViz p{ position:relative; display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; border:1px solid #202525; padding:10px 14px; margin-bottom:16px; animation:hop 2.5s linear var(--d) infinite; }
+  .bridgeViz p:not(:last-of-type)::after{ content:''; position:absolute; left:22px; top:100%; width:1px; height:16px; background:#00FF88; }
+  .bridgeViz span,.bridgeViz small{ color:#6F7979; }
+  @keyframes hop{ 0%,20%{ border-color:#00FF88; box-shadow:0 0 18px -6px #00FF88; } 35%,100%{ border-color:#202525; box-shadow:none; } }
+  .wafTry{ margin-top:8px; } .wafTry input{ width:100%; border:1px solid #202525; padding:9px; color:#F5F7F7; font:12px 'JetBrains Mono',monospace; }
+  .wafTry output{ display:block; margin-top:6px; }
 </style>
 </head>
 <body class="bg-bg1 text-txt1 antialiased">
@@ -1041,7 +1054,7 @@ const DATA = {
     { title:"CV / Portfolio Review", icon:"clipboard", desc:"Feedback on cybersecurity CVs and portfolios for students at a similar stage.", tags:["Career"] }
   ],
 
-  projects: [{"name": "Domino — Multiplayer over a Virtual Network", "stack": "Python · asyncio · WebSocket · TCP", "accent": "#00D9FF", "visual": "shot", "shots": ["assets/07_selected.webp", "assets/15_topology.webp", "assets/09_diagnostics.webp"], "description": "Egyptian Double-Six dominoes for 2–4 players, built to show the networking underneath the game.", "details": ["Hand-written RFC 6455 WebSocket server", "Per-room virtual subnets with leased virtual IPs", "Server-authoritative state; players never receive others' tiles", "Reconnect with session restore, protocol inspector and topology view", "Local load test: 100 rooms, 400 bot clients, p95 55.5 ms"], "links": [], "overview": "A browser game of Egyptian Double-Six dominoes for 2–4 real players, individually or in teams. The highest double opens the round. Each room runs on its own server-managed virtual subnet, and the server alone holds the game state, so nobody can see another player's tiles. A dropped player can reconnect to the same seat, and built-in inspector and topology pages show the messages and the network while the game runs."}, {"name": "Hisn — WAF & Exploitation Test Suite", "stack": "Python · Flask · SQLite · pytest", "accent": "#FF6B7A", "visual": "waf", "description": "A Flask web application firewall plus the tool that attacks it, so every rule change is measured. An academic demo, not a production control.", "details": ["Regex rules for SQLi, XSS, path traversal and command injection", "Decodes Base64, hex and URL encoding before matching", "Detection on 196 variants: 62.8% baseline, 86.7% after hardening", "0 false positives on 84 benign requests", "SQLite logging and monitoring dashboard"], "links": [], "overview": "A two-sided security project: a Flask middleware that inspects each request and blocks suspicious ones with HTTP 403, and a tool that generates encoded and obfuscated payload variations to test it against a local demo. Every request and detection is logged to SQLite and shown on a password-protected dashboard. It is an academic demonstration, not a complete security control."}, {"name": "Smart Lab System — Human Medical Laboratory", "stack": "React · Vite · Tailwind CSS · Supabase", "accent": "#00FF88", "visual": "flow", "description": "Daily laboratory work in one web app: patients, visits, results, reports, supplies and referring doctors.", "details": ["Patient and record portals", "Result entry, PDF reports, barcode and QR labels", "Supplies, expenses and statistics", "AI requests proxied through an Edge Function so the key stays off the client"], "links": [["Live demo", "https://smart-lab-vert.vercel.app/"]], "overview": "An Arabic web app for running a medical laboratory. Staff register new patients, add visits for existing ones, enter results, and share them through WhatsApp or a patient portal. It also tracks referring doctors and their commissions, supplies and chemicals, expenses and financial statistics. An optional AI assistant uses each lab's own Gemini key through a server-side function."}, {"name": "Junior Gym Mobile Application", "stack": "Flutter · Dart", "accent": "#FFC857", "description": "A membership-tracking application built for a gym.", "details": ["Membership tracking", "Role-based access control (RBAC)", "Restricted access to member data"], "overview": "A mobile app built with Flutter for a gym to track memberships. Role-based access control limits who can see and manage sensitive member data.", "links": []}, {"name": "Oathwear Medical Scrubs", "stack": "Vite · JavaScript · Supabase", "accent": "#8FB8FF", "description": "A responsive e-commerce platform for medical apparel.", "details": ["Supabase backend", "Dynamic product filtering", "Responsive user experience"], "overview": "An online store for medical scrubs: responsive storefront, dynamic product filtering and a Supabase backend.", "links": []}, {"name": "Network Infrastructure (CCNA Based)", "stack": "Cisco · Networking", "accent": "#00E676", "description": "A network designed and implemented as part of CCNA studies.", "details": ["Configured routers and switches", "Applied TCP/IP, OSPF and VLAN concepts", "Built a properly subnetted topology"], "overview": "A network designed during CCNA studies: router and switch configuration, subnetting, VLANs and OSPF routing.", "links": []}],
+  projects: [{"name": "Domino — Multiplayer over a Virtual Network", "stack": "Python · asyncio · WebSocket · TCP", "accent": "#00D9FF", "visual": "shot", "shots": ["assets/07_selected.webp", "assets/15_topology.webp", "assets/09_diagnostics.webp"], "description": "Egyptian Double-Six dominoes for 2–4 players, built to show the networking underneath the game.", "details": ["Hand-written RFC 6455 WebSocket server", "Per-room virtual subnets with leased virtual IPs", "Server-authoritative state; players never receive others' tiles", "Reconnect with session restore, protocol inspector and topology view", "Local load test: 100 rooms, 400 bot clients, p95 55.5 ms"], "links": [], "overview": "A browser game of Egyptian Double-Six dominoes for 2–4 real players, individually or in teams. The highest double opens the round. Each room runs on its own server-managed virtual subnet, and the server alone holds the game state, so nobody can see another player's tiles. A dropped player can reconnect to the same seat, and built-in inspector and topology pages show the messages and the network while the game runs.", "tags": ["software", "network"]}, {"name": "Hisn — WAF & Exploitation Test Suite", "stack": "Python · Flask · SQLite · pytest", "accent": "#FF6B7A", "visual": "waf", "description": "A Flask web application firewall plus the tool that attacks it, so every rule change is measured. An academic demo, not a production control.", "details": ["Regex rules for SQLi, XSS, path traversal and command injection", "Decodes Base64, hex and URL encoding before matching", "Detection on 196 variants: 62.8% baseline, 86.7% after hardening", "0 false positives on 84 benign requests", "SQLite logging and monitoring dashboard"], "links": [], "overview": "A two-sided security project: a Flask middleware that inspects each request and blocks suspicious ones with HTTP 403, and a tool that generates encoded and obfuscated payload variations to test it against a local demo. Every request and detection is logged to SQLite and shown on a password-protected dashboard. It is an academic demonstration, not a complete security control.", "tags": ["security", "software"]}, {"name": "Smart Lab System — Human Medical Laboratory", "stack": "React · Vite · Tailwind CSS · Supabase · Node.js · ASTM / Serial", "accent": "#00FF88", "visual": "bridge", "description": "A laboratory web app connected to the analyzers: a Node.js bridge reads results over serial/ASTM and pushes them into the system.", "details": ["Analyzer integration: serial / ASTM results read by a Node.js bridge", "Results pushed to Supabase through an edge function", "Patient and record portals", "Result entry, PDF reports, barcode and QR labels", "Supplies, expenses and statistics", "AI requests proxied through an Edge Function so the key stays off the client"], "links": [["Live demo", "https://smart-lab-vert.vercel.app/"]], "overview": "An Arabic web app for running a medical laboratory. Staff register new patients, add visits for existing ones, enter results, and share them through WhatsApp or a patient portal. It also tracks referring doctors and their commissions, supplies and chemicals, expenses and financial statistics. An optional AI assistant uses each lab's own Gemini key through a server-side function. A separate Node.js connector (the ASTM bridge) reads analyzer results over a serial link and sends them to Supabase through an edge function, linking the lab devices to the web app.", "tags": ["software", "network"]}, {"name": "Junior Gym Mobile Application", "stack": "Flutter · Dart", "accent": "#FFC857", "description": "A membership-tracking application built for a gym.", "details": ["Membership tracking", "Role-based access control (RBAC)", "Restricted access to member data"], "overview": "A mobile app built with Flutter for a gym to track memberships. Role-based access control limits who can see and manage sensitive member data.", "links": [], "tags": ["software"]}, {"name": "Oathwear Medical Scrubs", "stack": "Vite · JavaScript · Supabase", "accent": "#8FB8FF", "description": "A responsive e-commerce platform for medical apparel.", "details": ["Supabase backend", "Dynamic product filtering", "Responsive user experience"], "overview": "An online store for medical scrubs: responsive storefront, dynamic product filtering and a Supabase backend.", "links": [], "tags": ["software"]}, {"name": "Network Infrastructure (CCNA Based)", "stack": "Cisco · Networking", "accent": "#00E676", "description": "A network designed and implemented as part of CCNA studies.", "details": ["Configured routers and switches", "Applied TCP/IP, OSPF and VLAN concepts", "Built a properly subnetted topology"], "overview": "A network designed during CCNA studies: router and switch configuration, subnetting, VLANs and OSPF routing.", "links": [], "tags": ["network"]}],
   privateBuilds: ["Veterinary Laboratory Management System","Furniture Brand","Sonaa (صناع) Application"],
 
   experience: [
@@ -1705,7 +1718,8 @@ const DATA = {
     const e = escapeHtml;
     const visual = p => {
       if(p.visual==='shot') return `<img src="${p.shots[0]}" alt="${e(p.name)} game screen" loading="lazy">`;
-      if(p.visual==='waf') return `<div class="wafViz">${[['Baseline',62.8],['Hardened',86.7]].map(([l,v])=>`<p><span>${l}</span><b>${v}%</b></p><i><u style="width:${v}%"></u></i>`).join('')}<small>detection rate, 196 attack variants</small></div>`;
+      if(p.visual==='waf') return `<div class="wafViz">${[['Baseline',62.8],['Hardened',86.7]].map(([l,v])=>`<p><span>${l}</span><b>${v}%</b></p><i><u style="width:${v}%"></u></i>`).join('')}<small>detection rate, 196 attack variants</small><div class="wafTry"><input aria-label="Test a payload" placeholder="try: <script> or ../etc" autocomplete="off" spellcheck="false"><output>Type a payload (browser illustration)</output></div></div>`;
+      if(p.visual==='bridge') return `<div class="bridgeViz">${[['Analyzer','lab device'],['Node.js bridge','serial / ASTM'],['Edge function','secure relay'],['Supabase','database'],['Web app','results & reports']].map(([t,d],k)=>`<p style="--d:${k*.5}s"><b>${t}</b><span>${d}</span></p>`).join('')}<small>Data path (illustration)</small></div>`;
       return `<ol class="flowViz">${['Register patient','Record visit','Enter results','Print PDF report'].map(x=>`<li>${x}</li>`).join('')}</ol>`;
     };
     grid.innerHTML = DATA.projects.map((p,i)=>`
@@ -1719,6 +1733,14 @@ const DATA = {
           <p class="font-mono-tech text-[11px] mt-4" style="color:var(--a)">[ OPEN CASE FILE ]</p>
         </div>
       </div>`).join('') + `<div class="privateBox font-mono-tech">${DATA.privateBuilds.map(n=>`<p><span>${e(n)}</span><em>PRIVATE BUILD · case file pending</em></p>`).join('')}</div>`;
+
+    const bar = document.createElement('div'); bar.id='projectFilters';
+    bar.innerHTML = ['all','security','software','network'].map((f,k)=>`<button type="button" data-f="${f}" aria-pressed="${!k}">${f.toUpperCase()}</button>`).join('');
+    grid.before(bar);
+    bar.addEventListener('click', ev=>{ const b=ev.target.closest('button'); if(!b) return; const f=b.dataset.f;
+      bar.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+      grid.querySelectorAll('.projectCard').forEach(c=>c.hidden = f!=='all' && !DATA.projects[+c.dataset.idx].tags.includes(f));
+      grid.querySelector('.privateBox').hidden = f!=='all' && f!=='software'; });
 
     /* Project detail modal */
     const modal = document.getElementById('projectModal');
@@ -2076,9 +2098,15 @@ const DATA = {
     function run(cmdRaw){
       const cmd = cmdRaw.trim().toLowerCase();
       println('$ ' + cmdRaw, 'text-txt1');
+      if(cmd.startsWith('open ')){
+        const q = cmd.slice(5).trim(), k = DATA.projects.findIndex(p=>p.name.toLowerCase().includes(q));
+        if(q && k>=0){ closeTerminal(); document.querySelector(`.projectCard[data-idx="${k}"]`).click(); }
+        else println('no project matches "' + q + '" — try: open domino', 'text-cyan');
+        return;
+      }
       switch(cmd){
         case 'help':
-          println('Available commands: ' + commandsHelp.join(', '));
+          println('Available commands: ' + commandsHelp.join(', ') + ', open <project>');
           break;
         case 'projects':
           DATA.projects.forEach(p=>println('  ' + p.name));
@@ -2138,6 +2166,17 @@ document.addEventListener('pointermove',ev=>{ const c=ev.target.closest&&ev.targ
     b.onclick=()=>{ document.querySelector(`#surfaceNodes g[data-id="${n.id}"]`).dispatchEvent(new MouseEvent('click',{bubbles:true}));
       box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b)); };
     box.appendChild(b); });
+})();
+</script>
+<script>
+(()=>{ const box=document.querySelector('.wafTry'); if(!box) return;
+  const R=[['SQL injection',/'\s*(or|and)\b|union\s+select/i],['XSS',/<\s*script|on\w+\s*=|javascript:/i],['Path traversal',/\.\.[\/\\]/],['Command injection',/[;|&]\s*(cat|ls|id|whoami)\b/i]];
+  ['click','keydown'].forEach(t=>box.addEventListener(t,e=>e.stopPropagation()));
+  const inp=box.querySelector('input'), out=box.querySelector('output');
+  inp.addEventListener('input',()=>{ let v=inp.value; try{ v=decodeURIComponent(v); }catch(e){}
+    const hit=R.filter(([,r])=>r.test(v)).map(([n])=>n);
+    out.textContent=!v?'Type a payload (browser illustration)':hit.length?'403 BLOCKED: '+hit.join(', '):'200 PASSED';
+    out.style.color=hit.length?'#FF6B7A':'#00FF88'; });
 })();
 </script>
 </body>
